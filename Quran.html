@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>📖 موقع تحفيظ القرآن الكريم</title>
+  <style>
+    body { 
+      font-family: 'Tahoma', Arial, sans-serif; 
+      background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); 
+      direction: rtl; 
+      text-align: center; 
+      margin: 0;
+      padding: 20px;
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    h1 { 
+      color: #007bff; 
+      margin-bottom: 10px;
+      font-size: 2.2rem;
+    }
+    h2 {
+      color: #28a745;
+      margin-top: 25px;
+    }
+    h3 {
+      color: #6c757d;
+    }
+    p {
+      color: #495057;
+      margin-bottom: 15px;
+    }
+    select, button, input { 
+      padding: 10px 15px; 
+      margin: 8px; 
+      border-radius: 8px; 
+      border: 1px solid #ced4da; 
+      font-size: 1rem;
+      transition: all 0.3s ease;
+    }
+    select:focus, input:focus {
+      outline: none;
+      border-color: #007bff;
+      box-shadow: 0 0 0 3px rgba(0,123,255,0.25);
+    }
+    button { 
+      background: #007bff; 
+      color: white; 
+      border: none; 
+      cursor: pointer; 
+      font-weight: bold;
+    }
+    button:hover { 
+      background: #0056b3; 
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    button.secondary {
+      background: #6c757d;
+    }
+    button.secondary:hover {
+      background: #545b62;
+    }
+    button.success {
+      background: #28a745;
+    }
+    button.success:hover {
+      background: #218838;
+    }
+    button.danger {
+      background: #dc3545;
+    }
+    button.danger:hover {
+      background: #c82333;
+    }
+    #verses { 
+      margin-top: 20px; 
+    }
+    .verse { 
+      background: #fff; 
+      margin: 15px auto; 
+      width: 95%; 
+      padding: 15px; 
+      border-radius: 10px; 
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08); 
+      border-right: 4px solid #007bff;
+      transition: transform 0.3s ease;
+    }
+    .verse:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    audio { 
+      margin-top: 10px; 
+      width: 100%;
+      max-width: 400px;
+    }
+    #test-section { 
+      margin: 20px auto; 
+      width: 95%; 
+      background: #fff; 
+      padding: 20px; 
+      border-radius: 10px; 
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      border-top: 5px solid #28a745;
+    }
+    #range-section { 
+      margin-top: 15px; 
+    }
+    .good { 
+      color: #28a745; 
+      font-weight: bold;
+    }
+    .bad { 
+      color: #dc3545; 
+      font-weight: bold;
+    }
+    textarea {
+      width: 90%;
+      max-width: 600px;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #ced4da;
+      font-size: 1rem;
+      font-family: 'Tahoma', Arial, sans-serif;
+      margin-bottom: 15px;
+      transition: all 0.3s ease;
+    }
+    textarea:focus {
+      outline: none;
+      border-color: #007bff;
+      box-shadow: 0 0 0 3px rgba(0,123,255,0.25);
+    }
+    .progress-container {
+      width: 100%;
+      background-color: #e9ecef;
+      border-radius: 10px;
+      margin: 15px 0;
+      height: 20px;
+      overflow: hidden;
+    }
+    .progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, #28a745, #20c997);
+      border-radius: 10px;
+      transition: width 0.5s ease;
+    }
+    .stats {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      margin: 20px 0;
+    }
+    .stat-box {
+      background: #f8f9fa;
+      padding: 15px;
+      border-radius: 10px;
+      min-width: 120px;
+      margin: 10px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    }
+    .stat-value {
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: #007bff;
+    }
+    .hint {
+      background: #e7f3ff;
+      padding: 10px;
+      border-radius: 8px;
+      margin: 10px 0;
+      border-right: 3px solid #007bff;
+    }
+    .test-controls {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 15px 0;
+    }
+    .test-mode-selector {
+      display: flex;
+      justify-content: center;
+      margin: 15px 0;
+      flex-wrap: wrap;
+    }
+    .mode-btn {
+      padding: 8px 15px;
+      margin: 5px;
+      border-radius: 20px;
+      background: #e9ecef;
+      color: #495057;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .mode-btn.active {
+      background: #007bff;
+      color: white;
+      border-color: #0056b3;
+    }
+    .difficulty-selector {
+      margin: 15px 0;
+    }
+    .difficulty-btn {
+      padding: 8px 15px;
+      margin: 5px;
+      border-radius: 20px;
+      background: #e9ecef;
+      color: #495057;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .difficulty-btn.active {
+      background: #28a745;
+      color: white;
+      border-color: #218838;
+    }
+    .result-message {
+      padding: 15px;
+      border-radius: 8px;
+      margin: 15px 0;
+      font-weight: bold;
+    }
+    .success-message {
+      background: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+    }
+    .error-message {
+      background: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+    }
+    .warning-message {
+      background: #fff3cd;
+      color: #856404;
+      border: 1px solid #ffeaa7;
+    }
+    .comparison-result {
+      margin: 20px 0;
+      text-align: right;
+      direction: rtl;
+      font-size: 1.2rem;
+      line-height: 2;
+    }
+    .verse-number {
+      display: inline-block;
+      background: #007bff;
+      color: white;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      text-align: center;
+      line-height: 30px;
+      margin-left: 10px;
+    }
+    @media (max-width: 768px) {
+      .container {
+        padding: 15px;
+      }
+      h1 {
+        font-size: 1.8rem;
+      }
+      .verse {
+        width: 100%;
+      }
+      .test-controls {
+        flex-direction: column;
+        align-items: center;
+      }
+      button, select, input {
+        width: 90%;
+        margin: 5px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>📖 موقع تحفيظ القرآن الكريم</h1>
+    <p>اختر السورة لتحفيظها</p>
+    <select id="suraSelect"></select>
+    <button id="loadSura">تحميل السورة</button>
+  </div>
+
+  <div class="container" id="range-section" style="display:none;">
+    <h3>🔢 اختر مدى الآيات</h3>
+    من <input type="number" id="from" min="1" style="width:70px;"> إلى 
+    <input type="number" id="to" min="1" style="width:70px;">
+    <button id="showRange">عرض المدى</button>
+    
+    <div class="test-mode-selector">
+      <h3>🎯 اختر نمط الاختبار:</h3>
+      <div>
+        <button class="mode-btn active" data-mode="single">آية واحدة</button>
+        <button class="mode-btn" data-mode="range">مجموعة آيات</button>
+        <button class="mode-btn" data-mode="random">آية عشوائية</button>
+      </div>
+    </div>
+    
+    <div class="difficulty-selector">
+      <h3>📊 مستوى الصعوبة:</h3>
+      <div>
+        <button class="difficulty-btn active" data-difficulty="easy">سهل</button>
+        <button class="difficulty-btn" data-difficulty="medium">متوسط</button>
+        <button class="difficulty-btn" data-difficulty="hard">صعب</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="container" id="verses"></div>
+
+  <div class="container" id="test-section" style="display:none;">
+    <h2>✍️ اختبار التسميع</h2>
+    
+    <div class="stats">
+      <div class="stat-box">
+        <div class="stat-value" id="correct-count">0</div>
+        <div>إجابات صحيحة</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-value" id="total-count">0</div>
+        <div>إجابات إجمالية</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-value" id="accuracy">0%</div>
+        <div>نسبة الدقة</div>
+      </div>
+    </div>
+    
+    <div class="progress-container">
+      <div class="progress-bar" id="progress-bar" style="width: 0%"></div>
+    </div>
+    
+    <div id="current-test-info"></div>
+    
+    <div class="hint" id="hint-section" style="display:none;">
+      <p><strong>💡 تلميح:</strong> <span id="hint-text"></span></p>
+    </div>
+    
+    <p>اكتب نص الآية:</p>
+    <textarea id="answer" rows="4" cols="50" placeholder="اكتب الآية هنا بدون تشكيل..."></textarea><br>
+    
+    <div class="test-controls">
+      <button id="check" class="success">تحقق من الإجابة</button>
+      <button id="hint" class="secondary">طلب تلميح</button>
+      <button id="skip" class="danger">تخطي الآية</button>
+      <button id="repeat-audio" class="secondary">🔁 استمع مرة أخرى</button>
+    </div>
+    
+    <div id="result"></div>
+    <div id="diff"></div>
+    
+    <div class="test-controls">
+      <button id="next-verse" class="success" style="display:none;">الآية التالية</button>
+      <button id="finish-test" class="danger" style="display:none;">إنهاء الاختبار</button>
+    </div>
+  </div>
+
+<script>
+const suraSelect = document.getElementById('suraSelect');
+const loadSuraBtn = document.getElementById('loadSura');
+const versesDiv = document.getElementById('verses');
+const testSection = document.getElementById('test-section');
+const result = document.getElementById('result');
+const diffDiv = document.getElementById('diff');
+const rangeSection = document.getElementById('range-section');
+const showRangeBtn = document.getElementById('showRange');
+const checkBtn = document.getElementById('check');
+const hintBtn = document.getElementById('hint');
+const skipBtn = document.getElementById('skip');
+const nextVerseBtn = document.getElementById('next-verse');
+const finishTestBtn = document.getElementById('finish-test');
+const repeatAudioBtn = document.getElementById('repeat-audio');
+const hintSection = document.getElementById('hint-section');
+const hintText = document.getElementById('hint-text');
+const currentTestInfo = document.getElementById('current-test-info');
+const correctCountElem = document.getElementById('correct-count');
+const totalCountElem = document.getElementById('total-count');
+const accuracyElem = document.getElementById('accuracy');
+const progressBar = document.getElementById('progress-bar');
+
+let currentVerse = "";
+let currentSura = [];
+let testMode = "single"; // single, range, random
+let difficulty = "easy"; // easy, medium, hard
+let testVerses = [];
+let currentTestIndex = 0;
+let correctAnswers = 0;
+let totalAnswers = 0;
+let currentAudio = null;
+let hintsUsed = 0;
+
+// 📌 تحميل قائمة السور
+fetch("https://api.alquran.cloud/v1/surah")
+  .then(res => res.json())
+  .then(data => {
+    data.data.forEach(s => {
+      const opt = document.createElement('option');
+      opt.value = s.number;
+      opt.textContent = s.englishName + " - " + s.name;
+      suraSelect.appendChild(opt);
+    });
+  });
+
+// 📌 عند تحميل السورة
+loadSuraBtn.addEventListener('click', () => {
+  const suraNum = suraSelect.value;
+  versesDiv.innerHTML = "<p>⏳ جاري التحميل...</p>";
+  rangeSection.style.display = 'none';
+  testSection.style.display = 'none';
+
+  fetch(`https://api.alquran.cloud/v1/surah/${suraNum}/ar.alafasy`)
+    .then(res => res.json())
+    .then(data => {
+      currentSura = data.data.ayahs;
+      versesDiv.innerHTML = "<p>✅ تم تحميل السورة، اختر مدى الآيات</p>";
+      rangeSection.style.display = 'block';
+      document.getElementById('from').value = 1;
+      document.getElementById('to').value = currentSura.length;
+      document.getElementById('from').max = currentSura.length;
+      document.getElementById('to').max = currentSura.length;
+    })
+    .catch(error => {
+      versesDiv.innerHTML = "<p>❌ حدث خطأ في تحميل السورة. حاول مرة أخرى.</p>";
+      console.error("Error loading surah:", error);
+    });
+});
+
+// 📌 عرض المدى
+showRangeBtn.addEventListener('click', () => {
+  const from = parseInt(document.getElementById('from').value);
+  const to = parseInt(document.getElementById('to').value);
+
+  if (isNaN(from) || isNaN(to) || from < 1 || to > currentSura.length || from > to) {
+    alert("⚠️ تأكد من إدخال مدى صحيح.");
+    return;
+  }
+
+  versesDiv.innerHTML = "";
+  for (let i = from - 1; i < to; i++) {
+    const ayah = currentSura[i];
+    const div = document.createElement('div');
+    div.className = 'verse';
+    div.innerHTML = `
+      <p><span class="verse-number">${ayah.numberInSurah}</span> ${ayah.text}</p>
+      <audio controls src="${ayah.audio}"></audio><br>
+      <button onclick="repeatAudio(${i})">🔁 تكرار</button>
+      <button onclick="startTest('${ayah.text.replace(/'/g, "\\'")}', ${i})">اختبر نفسك</button>
+    `;
+    versesDiv.appendChild(div);
+  }
+});
+
+// 🔁 تكرار الصوت
+function repeatAudio(index) {
+  const audioElements = document.querySelectorAll('audio');
+  if (audioElements[index]) {
+    audioElements[index].currentTime = 0;
+    audioElements[index].play();
+  }
+}
+
+// 🧠 بدء اختبار التسميع
+function startTest(text, index) {
+  // إعادة تعيين الإحصائيات
+  correctAnswers = 0;
+  totalAnswers = 0;
+  updateStats();
+  
+  // إعداد الآية الحالية
+  currentVerse = text;
+  document.getElementById('answer').value = "";
+  testSection.style.display = 'block';
+  result.innerHTML = '';
+  diffDiv.innerHTML = '';
+  hintSection.style.display = 'none';
+  nextVerseBtn.style.display = 'none';
+  finishTestBtn.style.display = 'none';
+  
+  // إعداد معلومات الاختبار
+  currentTestInfo.innerHTML = `
+    <p>📝 جرب تسميع الآية رقم <span class="verse-number">${index + 1}</span></p>
+  `;
+  
+  // تشغيل الصوت تلقائياً
+  if (currentSura[index] && currentSura[index].audio) {
+    currentAudio = new Audio(currentSura[index].audio);
+    currentAudio.play();
+  }
+}
+
+// 🔤 إزالة التشكيل والمسافات وتوحيد الألف
+function normalizeText(text) {
+  return text
+    .replace(/[ًٌٍَُِّْـٰ]/g, "")
+    .replace(/\s+/g, " ")
+    .replace(/[اأإآ]/g, "ا")
+    .trim();
+}
+
+// 🔍 مقارنة دقيقة مع نسبة
+function compareTexts(user, correct) {
+  const u = user.split('');
+  const c = correct.split('');
+  let correctCount = 0;
+  let diffHtml = "<div class='comparison-result'>";
+
+  const len = Math.max(u.length, c.length);
+  for (let i = 0; i < len; i++) {
+    if (u[i] === c[i]) {
+      diffHtml += `<span class="good">${c[i] || ''}</span>`;
+      correctCount++;
+    } else {
+      diffHtml += `<span class="bad">${c[i] || ''}</span>`;
+    }
+  }
+  diffHtml += "</div>";
+
+  const percent = Math.round((correctCount / c.length) * 100);
+  return { percent, diffHtml };
+}
+
+// ✅ تحقق من التسميع
+checkBtn.addEventListener('click', () => {
+  const user = normalizeText(document.getElementById('answer').value);
+  const correct = normalizeText(currentVerse);
+
+  if (!user) {
+    result.innerHTML = "<div class='result-message warning-message'>⚠️ اكتب الآية أولًا.</div>";
+    return;
+  }
+
+  const { percent, diffHtml } = compareTexts(user, correct);
+  totalAnswers++;
+  
+  if (percent === 100) {
+    result.innerHTML = "<div class='result-message success-message'>✅ أحسنت! الآية صحيحة تمامًا.</div>";
+    correctAnswers++;
+    nextVerseBtn.style.display = 'inline-block';
+    finishTestBtn.style.display = 'inline-block';
+  } else {
+    result.innerHTML = `<div class='result-message error-message'>❌ نسبة الدقة: ${percent}%</div>`;
+    diffDiv.innerHTML = diffHtml;
+    nextVerseBtn.style.display = 'inline-block';
+    finishTestBtn.style.display = 'inline-block';
+  }
+  
+  updateStats();
+});
+
+// تحديث الإحصائيات
+function updateStats() {
+  correctCountElem.textContent = correctAnswers;
+  totalCountElem.textContent = totalAnswers;
+  const accuracy = totalAnswers > 0 ? Math.round((correctAnswers / totalAnswers) * 100) : 0;
+  accuracyElem.textContent = `${accuracy}%`;
+  progressBar.style.width = `${accuracy}%`;
+}
+
+// طلب تلميح
+hintBtn.addEventListener('click', () => {
+  hintsUsed++;
+  const normalizedVerse = normalizeText(currentVerse);
+  const words = normalizedVerse.split(' ');
+  const hintLength = Math.ceil(words.length * 0.3); // 30% من الكلمات كتلميح
+  
+  let hint = '';
+  if (difficulty === 'easy') {
+    // في الوضع السهل، نعطي أول 30% من الكلمات
+    hint = words.slice(0, hintLength).join(' ') + ' ...';
+  } else if (difficulty === 'medium') {
+    // في الوضع المتوسط، نعطي كلمات متفرقة
+    for (let i = 0; i < words.length; i += Math.ceil(words.length / hintLength)) {
+      hint += words[i] + ' ';
+    }
+    hint += '...';
+  } else {
+    // في الوضع الصعب، نعطي أول كلمة فقط
+    hint = words[0] + ' ...';
+  }
+  
+  hintText.textContent = hint;
+  hintSection.style.display = 'block';
+});
+
+// تخطي الآية
+skipBtn.addEventListener('click', () => {
+  result.innerHTML = "<div class='result-message warning-message'>⏭️ تم تخطي الآية.</div>";
+  totalAnswers++;
+  updateStats();
+  nextVerseBtn.style.display = 'inline-block';
+  finishTestBtn.style.display = 'inline-block';
+});
+
+// الاستماع مرة أخرى
+repeatAudioBtn.addEventListener('click', () => {
+  if (currentAudio) {
+    currentAudio.currentTime = 0;
+    currentAudio.play();
+  }
+});
+
+// إعداد أوضاع الاختبار
+document.querySelectorAll('.mode-btn').forEach(btn => {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+    this.classList.add('active');
+    testMode = this.getAttribute('data-mode');
+  });
+});
+
+// إعداد مستويات الصعوبة
+document.querySelectorAll('.difficulty-btn').forEach(btn => {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('.difficulty-btn').forEach(b => b.classList.remove('active'));
+    this.classList.add('active');
+    difficulty = this.getAttribute('data-difficulty');
+  });
+});
+</script>
+</body>
+</html>
